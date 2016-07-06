@@ -1,6 +1,6 @@
 Welcome to the Camera2Sample wiki!
 ---
-> 這份 Wiki 會簡介 `CameraUnit` 的 Code
+> 這份 Wiki 會簡介 `CameraUnit` 的 Code。細部的實作還是請看 Source Code，這裏只是坐大方向的解釋
 
 ## 基本Object
 - `AutoFixTextureView`: 用來顯示 Preview。這個 TextureView 是 Customized過的，可以重新設定 View 的大小(AutoFixTextureView#setAspectRatio)，這裏的範例會依據各個 Device 能支援的的最大比例，來調整 TextureView 的 Preview 顯示比例
