@@ -3,7 +3,7 @@ Welcome to the Camera2Sample wiki!
 > 這份 Wiki 會簡介 `CameraUnit` 的 Code
 
 ## 基本Object
-- `TextureView`: 用來顯示 Preview
+- `AutoFixTextureView`: 用來顯示 Preview。這個 TextureView 是 Customized過的，可以重新設定 View 的大小(AutoFixTextureView#setAspectRatio)，這裏的範例會依據各個 Device 能支援的的最大比例，來調整 TextureView 的 Preview 顯示比例
 - `File`: 最後照片要儲存的路徑
 - `HanderThread`(mBackgroundThread): 額外開一個包含 Looper 的 Thread。在過程中需要同步處理的東西，以及儲存Picture的步驟，會全部丟到這裏依序執行
 - `ImageSaver`: `Runnable` 物件，實作 Image 儲存在至 File System 的程序
@@ -31,9 +31,12 @@ Welcome to the Camera2Sample wiki!
 
 ### openCamera
 做基本的 `Camera` 以及 `TextureView` 設定。會依序呼叫：<p>
-- setupCameraoutputs: 啟動指定Camera，並且做一些顯示的設定，包含 ImageReader 設定，手機水平設定，調整Preview Size，閃光燈的參數設定...，最後獲得CameraID
+- setupCameraOutputs: 啟動指定Camera，並且做一些顯示的設定，包含 ImageReader 設定，手機水平設定，調整Preview Size，閃光燈的參數設定...，最後獲得CameraID
 - configureTransform: 上面有解釋
 - CameraManager.openCamera: 開啟Camera。會需要三個參數，比較重要的是 `CameraDevice.StateCallback`(mStateCallback)，一旦正確開啟相機之後，就會呼叫 `createCameraPreviewSession` 了 (請參照 mStateCallback裡的設定)
+
+### chooseOptimalSize
+會在 setupCameraOutputs 裡呼叫。這個 method 會決定**最佳的** Preview 顯示大小。如果你想要調整 Preview 的比例，可以在這裡做調整
 
 ### createCameraPreviewSession
 就是實現 Preview 效果。這裏會操作一些東西：`CaptureRequest.Builder`, `CaptureRequest`,  `CameraCaptureSession`<p>
